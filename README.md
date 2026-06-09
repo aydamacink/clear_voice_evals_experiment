@@ -71,7 +71,7 @@ export ANTHROPIC_API_KEY=sk-ant-...   # macOS / Linux
 # Windows PowerShell:  $env:ANTHROPIC_API_KEY = "sk-ant-..."
 ```
 
-**Option B — use a `.env` file:**
+**Option B — use a `.env` file (auto-loaded):**
 
 Copy the provided example and fill in your real key:
 
@@ -86,11 +86,8 @@ cp .env.example .env
 ANTHROPIC_API_KEY=sk-ant-your-key-here
 ```
 
-Then load it into your shell before running:
-
-```bash
-set -a; source .env; set +a        # macOS / Linux
-```
+The script loads `.env` automatically on startup (via `python-dotenv`), so no
+manual `source` step is needed — just create `.env` and run.
 
 `.env` is gitignored so your real key never gets committed. Get a key at
 <https://console.anthropic.com/settings/keys>.
@@ -147,5 +144,5 @@ wired into CI.
 
 - `golden_dataset.json` — the benchmark data (questions, answers, criteria).
 - `run_evals.py` — the eval runner (load → call Claude → score → report).
-- `requirements.txt` — the single dependency (`anthropic`).
+- `requirements.txt` — dependencies (`anthropic`, `python-dotenv`).
 - `.env.example` — template showing the `ANTHROPIC_API_KEY` format (copy to `.env`).

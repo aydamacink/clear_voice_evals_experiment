@@ -22,6 +22,10 @@ import sys
 from dataclasses import dataclass, field
 from typing import Any
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 DEFAULT_DATASET = "golden_dataset.json"
 DEFAULT_MODEL = "claude-sonnet-4-6"
 DEFAULT_MAX_TOKENS = 1024
