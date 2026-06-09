@@ -1,0 +1,89 @@
+{
+  "name": "ClearVoice PM Interview Coaching Eval",
+  "description": "Golden dataset for evaluating ClearVoice AI feedback on PM interview answers. Each example pairs a PM interview question with a sample user answer of a known quality level, plus the feedback criteria (key coaching dimensions) the AI's feedback is expected to address.",
+  "pass_threshold": 0.6,
+  "examples": [
+    {
+      "id": "weak-1",
+      "answer_quality": "weak",
+      "question": "Tell me about a product you improved. How did you measure success?",
+      "sample_answer": "I worked on an app and made it better. We changed some things in the UI and added a couple of features people had been asking for. After that users seemed happier and engagement went up a bit. Overall I think it was a good improvement and the team was pleased with how it turned out.",
+      "notes": "Weak answer: no clear structure, no concrete metrics, vague claims, no real impact statement. Good coaching feedback should call these out.",
+      "expected_criteria": [
+        {
+          "id": "structure",
+          "description": "Feedback should note the answer lacks a clear structure or framework (e.g. STAR).",
+          "keywords": ["structure", "structured", "framework", "star", "organize", "organized", "organization"]
+        },
+        {
+          "id": "metrics",
+          "description": "Feedback should note the answer lacks concrete metrics or measurable results.",
+          "keywords": ["metric", "metrics", "measure", "measurable", "quantif", "number", "numbers", "data", "kpi", "percentage", "percent", "%"]
+        },
+        {
+          "id": "specificity",
+          "description": "Feedback should note the answer is vague and needs more specific, concrete detail.",
+          "keywords": ["vague", "specific", "specificity", "concrete", "detail", "details", "unclear", "generic"]
+        },
+        {
+          "id": "impact",
+          "description": "Feedback should note the answer is missing a clear impact or outcome.",
+          "keywords": ["impact", "outcome", "outcomes", "result", "results", "business"]
+        }
+      ]
+    },
+    {
+      "id": "decent-1",
+      "answer_quality": "decent",
+      "question": "Describe a time you launched a feature. What was the process and the outcome?",
+      "sample_answer": "When I was PM for our mobile checkout, customers were dropping off at the payment step. I led discovery interviews to understand the friction, prioritized adding a one-tap payment option, and worked with engineering to ship it across two sprints. We ran a closed beta before the full rollout to catch issues early. After launch, customers gave positive feedback and the team felt the checkout flow was much smoother than before.",
+      "notes": "Decent answer: has a clear structure (situation, action, process, result) but the outcome is qualitative with no metrics. Coaching feedback should affirm the structure and push for quantifiable impact.",
+      "expected_criteria": [
+        {
+          "id": "structure",
+          "description": "Feedback should acknowledge the answer has a clear structure / process.",
+          "keywords": ["structure", "structured", "framework", "process", "organized", "well organized", "clear", "flow"]
+        },
+        {
+          "id": "metrics",
+          "description": "Feedback should point out the missing metrics / quantifiable results.",
+          "keywords": ["metric", "metrics", "measure", "measurable", "quantif", "number", "numbers", "data", "kpi", "conversion", "percentage", "percent", "%"]
+        },
+        {
+          "id": "impact",
+          "description": "Feedback should push for a clearer, quantified impact or outcome.",
+          "keywords": ["impact", "outcome", "outcomes", "result", "results", "business"]
+        }
+      ]
+    },
+    {
+      "id": "strong-1",
+      "answer_quality": "strong",
+      "question": "Walk me through a product decision you made that had measurable business impact.",
+      "sample_answer": "As PM for our B2B onboarding, activation was stuck at 42% and month-one churn was high. I used a STAR approach: I analyzed our funnel data, ran 12 customer interviews, and found users were stalling at the integration step. I prioritized building a guided setup wizard with prebuilt templates and scoped an MVP with engineering over six weeks. We A/B tested the wizard against the old flow. Activation rose from 42% to 67% (a 25-point gain), month-one churn dropped 18%, and the change drove an estimated $400K in additional ARR. I then rolled it out to all segments and set up a dashboard to monitor activation weekly.",
+      "notes": "Strong answer: clear STAR structure, specific details, concrete metrics, and quantified business impact. Coaching feedback should recognize these strengths.",
+      "expected_criteria": [
+        {
+          "id": "structure",
+          "description": "Feedback should recognize the strong structure (STAR / clear narrative).",
+          "keywords": ["structure", "structured", "framework", "star", "organized", "well organized", "clear", "narrative"]
+        },
+        {
+          "id": "metrics",
+          "description": "Feedback should recognize the use of concrete metrics.",
+          "keywords": ["metric", "metrics", "measurable", "quantif", "number", "numbers", "data", "percentage", "percent", "%"]
+        },
+        {
+          "id": "impact",
+          "description": "Feedback should recognize the clear, quantified business impact.",
+          "keywords": ["impact", "outcome", "outcomes", "result", "results", "business", "arr", "revenue"]
+        },
+        {
+          "id": "specificity",
+          "description": "Feedback should recognize the answer is specific and concrete.",
+          "keywords": ["specific", "specificity", "concrete", "detail", "details", "precise"]
+        }
+      ]
+    }
+  ]
+}
