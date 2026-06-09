@@ -56,8 +56,44 @@ Requires Python 3.10+.
 
 ```bash
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-ant-...
 ```
+
+### Provide your Anthropic API key
+
+The script reads your key from the **`ANTHROPIC_API_KEY`** environment variable. No
+key is stored in this repo — you supply your own locally. There are two ways to set
+it:
+
+**Option A — export it in your shell (per session):**
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...   # macOS / Linux
+# Windows PowerShell:  $env:ANTHROPIC_API_KEY = "sk-ant-..."
+```
+
+**Option B — use a `.env` file:**
+
+Copy the provided example and fill in your real key:
+
+```bash
+cp .env.example .env
+# then edit .env and replace the placeholder with your real key
+```
+
+`.env.example` shows the expected format:
+
+```
+ANTHROPIC_API_KEY=sk-ant-your-key-here
+```
+
+Then load it into your shell before running:
+
+```bash
+set -a; source .env; set +a        # macOS / Linux
+```
+
+`.env` is gitignored so your real key never gets committed. Get a key at
+<https://console.anthropic.com/settings/keys>.
 
 ## Run it
 
@@ -112,3 +148,4 @@ wired into CI.
 - `golden_dataset.json` — the benchmark data (questions, answers, criteria).
 - `run_evals.py` — the eval runner (load → call Claude → score → report).
 - `requirements.txt` — the single dependency (`anthropic`).
+- `.env.example` — template showing the `ANTHROPIC_API_KEY` format (copy to `.env`).
