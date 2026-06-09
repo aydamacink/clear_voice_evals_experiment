@@ -1,87 +1,97 @@
 {
   "name": "ClearVoice PM Interview Coaching Eval",
-  "description": "Golden dataset for evaluating ClearVoice AI feedback on PM interview answers. Each example pairs a PM interview question with a sample user answer of a known quality level, plus the feedback criteria (key coaching dimensions) the AI's feedback is expected to address.",
+  "description": "Golden dataset for evaluating ClearVoice AI feedback quality. All three examples use the same question at different quality levels — this isolates answer quality as the variable being measured. Examples are written to reflect how candidates actually speak, not textbook-perfect answers. Domain focus: metrics thinking and business impact, the most common gap in PM interview coaching.",
   "pass_threshold": 0.6,
   "examples": [
     {
-      "id": "weak-1",
+      "id": "metrics-weak-1",
       "answer_quality": "weak",
-      "question": "Tell me about a product you improved. How did you measure success?",
-      "sample_answer": "I worked on an app and made it better. We changed some things in the UI and added a couple of features people had been asking for. After that users seemed happier and engagement went up a bit. Overall I think it was a good improvement and the team was pleased with how it turned out.",
-      "notes": "Weak answer: no clear structure, no concrete metrics, vague claims, no real impact statement. Good coaching feedback should call these out.",
+      "question": "How would you measure the success of a new onboarding flow for ClearVoice?",
+      "sample_answer": "I'd look at whether users are completing the onboarding and if they seem to be getting value from it. If people are dropping off that's probably a sign something isn't working. I'd also check if they're coming back after the first session. Basically I want to make sure the onboarding is doing its job and people aren't getting confused or frustrated.",
+      "notes": "Weak answer: no structure, no concrete metrics, no distinction between leading and lagging indicators, no connection to business impact. Candidate describes vague intentions rather than a measurement framework. Good coaching feedback should identify all of these gaps.",
       "expected_criteria": [
         {
           "id": "structure",
-          "description": "Feedback should note the answer lacks a clear structure or framework (e.g. STAR).",
-          "keywords": ["structure", "structured", "framework", "star", "organize", "organized", "organization"]
+          "description": "Feedback should note the answer lacks a clear measurement framework or structure.",
+          "keywords": ["structure", "structured", "framework", "organize", "organized", "approach", "unclear"]
         },
         {
           "id": "metrics",
-          "description": "Feedback should note the answer lacks concrete metrics or measurable results.",
-          "keywords": ["metric", "metrics", "measure", "measurable", "quantif", "number", "numbers", "data", "kpi", "percentage", "percent", "%"]
+          "description": "Feedback should note the absence of concrete, named metrics.",
+          "keywords": ["metric", "metrics", "measure", "measurable", "quantif", "number", "numbers", "data", "kpi", "rate", "percentage", "percent", "%", "specific"]
+        },
+        {
+          "id": "business_impact",
+          "description": "Feedback should note there is no connection to business outcomes or 'so what' thinking.",
+          "keywords": ["business", "impact", "outcome", "outcomes", "revenue", "conversion", "retention", "so what", "why it matters", "north star"]
         },
         {
           "id": "specificity",
-          "description": "Feedback should note the answer is vague and needs more specific, concrete detail.",
-          "keywords": ["vague", "specific", "specificity", "concrete", "detail", "details", "unclear", "generic"]
-        },
-        {
-          "id": "impact",
-          "description": "Feedback should note the answer is missing a clear impact or outcome.",
-          "keywords": ["impact", "outcome", "outcomes", "result", "results", "business"]
+          "description": "Feedback should note the answer is vague and lacks concrete detail.",
+          "keywords": ["vague", "specific", "specificity", "concrete", "detail", "details", "unclear", "generic", "abstract"]
         }
       ]
     },
     {
-      "id": "decent-1",
+      "id": "metrics-decent-1",
       "answer_quality": "decent",
-      "question": "Describe a time you launched a feature. What was the process and the outcome?",
-      "sample_answer": "When I was PM for our mobile checkout, customers were dropping off at the payment step. I led discovery interviews to understand the friction, prioritized adding a one-tap payment option, and worked with engineering to ship it across two sprints. We ran a closed beta before the full rollout to catch issues early. After launch, customers gave positive feedback and the team felt the checkout flow was much smoother than before.",
-      "notes": "Decent answer: has a clear structure (situation, action, process, result) but the outcome is qualitative with no metrics. Coaching feedback should affirm the structure and push for quantifiable impact.",
+      "question": "How would you measure the success of a new onboarding flow for ClearVoice?",
+      "sample_answer": "I'd measure success across three stages. First, completion rate — what percentage of users finish the full onboarding flow. Second, activation — are users reaching their first meaningful moment, like completing a mock interview. Third, retention — are they coming back within the first week. I'd set targets for each and track them in a dashboard. If completion is low I'd look at where users drop off and run some user interviews to understand why.",
+      "notes": "Decent answer: has clear structure, names real metrics, shows product thinking. Missing: no distinction between leading and lagging indicators, no connection to business impact or revenue, no mention of how to baseline or test. Coaching feedback should affirm the structure and push for the 'so what'.",
       "expected_criteria": [
         {
           "id": "structure",
-          "description": "Feedback should acknowledge the answer has a clear structure / process.",
-          "keywords": ["structure", "structured", "framework", "process", "organized", "well organized", "clear", "flow"]
+          "description": "Feedback should acknowledge the answer has clear structure and a logical measurement framework.",
+          "keywords": ["structure", "structured", "framework", "organized", "clear", "logical", "approach", "stages"]
         },
         {
           "id": "metrics",
-          "description": "Feedback should point out the missing metrics / quantifiable results.",
-          "keywords": ["metric", "metrics", "measure", "measurable", "quantif", "number", "numbers", "data", "kpi", "conversion", "percentage", "percent", "%"]
+          "description": "Feedback should acknowledge the use of concrete, named metrics.",
+          "keywords": ["metric", "metrics", "completion", "activation", "retention", "kpi", "rate", "specific", "concrete"]
         },
         {
-          "id": "impact",
-          "description": "Feedback should push for a clearer, quantified impact or outcome.",
-          "keywords": ["impact", "outcome", "outcomes", "result", "results", "business"]
+          "id": "business_impact",
+          "description": "Feedback should identify the missing connection to business outcomes — the 'so what' that links product metrics to revenue or growth.",
+          "keywords": ["business", "impact", "outcome", "revenue", "conversion", "paid", "so what", "north star", "why it matters", "growth"]
+        },
+        {
+          "id": "leading_lagging",
+          "description": "Feedback should note the answer does not distinguish between leading indicators (completion, activation) and lagging indicators (retention, revenue).",
+          "keywords": ["leading", "lagging", "indicator", "indicators", "upstream", "downstream", "proxy", "signal"]
         }
       ]
     },
     {
-      "id": "strong-1",
+      "id": "metrics-strong-1",
       "answer_quality": "strong",
-      "question": "Walk me through a product decision you made that had measurable business impact.",
-      "sample_answer": "As PM for our B2B onboarding, activation was stuck at 42% and month-one churn was high. I used a STAR approach: I analyzed our funnel data, ran 12 customer interviews, and found users were stalling at the integration step. I prioritized building a guided setup wizard with prebuilt templates and scoped an MVP with engineering over six weeks. We A/B tested the wizard against the old flow. Activation rose from 42% to 67% (a 25-point gain), month-one churn dropped 18%, and the change drove an estimated $400K in additional ARR. I then rolled it out to all segments and set up a dashboard to monitor activation weekly.",
-      "notes": "Strong answer: clear STAR structure, specific details, concrete metrics, and quantified business impact. Coaching feedback should recognize these strengths.",
+      "question": "How would you measure the success of a new onboarding flow for ClearVoice?",
+      "sample_answer": "I'd start by defining what success means for onboarding — for ClearVoice it's not just finishing the flow, it's whether users feel confident enough to keep practicing. So my north star metric would be week-one retention, because that's the signal that onboarding actually worked. Supporting metrics would be completion rate, time-to-first-mock-interview, and day-3 return rate. I'd set a baseline first, then run an A/B test if we make changes. The business impact I'd tie it to is paid conversion — if onboarding is working, free users should convert to paid at a higher rate within 30 days. That's the 'so what' that matters to the business, not just whether people finished a tutorial.",
+      "notes": "Strong answer: defines success before jumping to metrics, distinguishes leading from lagging indicators, names a north star metric with clear rationale, connects product health metrics to business outcome (paid conversion). Coaching feedback should recognize all of these strengths explicitly.",
       "expected_criteria": [
         {
-          "id": "structure",
-          "description": "Feedback should recognize the strong structure (STAR / clear narrative).",
-          "keywords": ["structure", "structured", "framework", "star", "organized", "well organized", "clear", "narrative"]
+          "id": "defines_success_first",
+          "description": "Feedback should recognize that the candidate defined what success means for this specific product before naming metrics.",
+          "keywords": ["define", "definition", "success", "what it means", "north star", "goal", "purpose", "intent"]
         },
         {
           "id": "metrics",
-          "description": "Feedback should recognize the use of concrete metrics.",
-          "keywords": ["metric", "metrics", "measurable", "quantif", "number", "numbers", "data", "percentage", "percent", "%"]
+          "description": "Feedback should recognize the use of specific, well-chosen metrics with clear rationale.",
+          "keywords": ["metric", "metrics", "completion", "retention", "activation", "conversion", "kpi", "specific", "concrete", "named"]
         },
         {
-          "id": "impact",
-          "description": "Feedback should recognize the clear, quantified business impact.",
-          "keywords": ["impact", "outcome", "outcomes", "result", "results", "business", "arr", "revenue"]
+          "id": "leading_lagging",
+          "description": "Feedback should recognize the implicit or explicit distinction between leading indicators and lagging business outcomes.",
+          "keywords": ["leading", "lagging", "indicator", "north star", "upstream", "downstream", "signal", "proxy"]
         },
         {
-          "id": "specificity",
-          "description": "Feedback should recognize the answer is specific and concrete.",
-          "keywords": ["specific", "specificity", "concrete", "detail", "details", "precise"]
+          "id": "business_impact",
+          "description": "Feedback should recognize the explicit connection to business outcome — paid conversion as the 'so what'.",
+          "keywords": ["business", "impact", "conversion", "paid", "revenue", "outcome", "so what", "matters", "growth", "arr"]
+        },
+        {
+          "id": "testing_mindset",
+          "description": "Feedback should recognize the candidate mentioned baselining and A/B testing — showing how they'd actually validate the change.",
+          "keywords": ["baseline", "a/b", "test", "testing", "experiment", "validate", "measure change", "before and after"]
         }
       ]
     }
